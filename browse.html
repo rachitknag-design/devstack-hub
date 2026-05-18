@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Tools | DevStack Hub</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DevStack Hub</div>
+            <ul class="nav-links">
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./browse.html">Browse Tools</a></li>
+                <li><a href="./favorites.html">Favorites</a></li>
+                <li><a href="../add-tool.html">+ Add Tool</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="browse-header">
+        <h1>Browse Developer Tools</h1>
+        <p>Explore IDEs, DevOps tools, API platforms, database tools, and more.</p>
+    </section>
+
+    <section class="filter-section">
+        <input type="text" id="searchInput" placeholder="Search tools...">
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="IDE">IDE</option>
+            <option value="DevOps">DevOps</option>
+            <option value="Database">Database</option>
+            <option value="Design">Design</option>
+            <option value="API">API Testing</option>
+        </select>
+    </section>
+
+    <div class="tools-container" id="toolsContainer"></div>
+
+    <footer>
+        <p>© 2026 DevStack Hub | Built using HTML, CSS, JavaScript & SQL</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Custom Tool | DevStack Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DevStack Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse Tools</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="add-tool.html" style="color: #38bdf8; font-weight: bold;">+ Add Tool</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="browse-header">
+        <h1>Add Custom Tool to Repository</h1>
+        <p>Expand your software catalog by inserting a comprehensive dataset record.</p>
+    </section>
+
+    <div style="max-width: 600px; margin: 0 auto 50px; background: #1e293b; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <form id="addToolForm" style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Tool Name</label>
+                    <input type="text" id="formName" required placeholder="e.g., GitKraken" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Company / Creator</label>
+                    <input type="text" id="formCompany" required placeholder="e.g., Axosoft" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white;">
+                </div>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Short Description</label>
+                <textarea id="formDescription" rows="3" required placeholder="Enter tool feature specifications..." style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white; font-family: sans-serif; resize: vertical;"></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Category</label>
+                    <select id="formCategory" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white; height: 46px;">
+                        <option value="IDE">IDE</option>
+                        <option value="DevOps">DevOps</option>
+                        <option value="Database">Database</option>
+                        <option value="Design">Design</option>
+                        <option value="API Testing">API Testing</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">License</label>
+                    <select id="formLicense" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white; height: 46px;">
+                        <option value="Free">Free</option>
+                        <option value="Freemium">Freemium</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Release Year</label>
+                    <input type="number" id="formReleaseYear" min="1990" max="2026" required placeholder="2026" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Rating (0.0 to 5.0)</label>
+                    <input type="number" id="formRating" step="0.1" min="0" max="5" required placeholder="4.7" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white;">
+                </div>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Upload Local Logo Image</label>
+                <input type="file" id="formLogoFile" accept="image/*" required style="width: 100%; padding: 10px; border-radius: 8px; background: #0f172a; color: #cbd5e1; border: none; font-size: 14px;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; color: #cbd5e1;">Supported Platforms</label>
+                <input type="text" id="formPlatforms" required placeholder="e.g., Windows, Linux, Mac" style="width: 100%; padding: 12px; border: none; border-radius: 8px; font-size: 16px; background: #0f172a; color: white;">
+            </div>
+
+            <button type="submit" class="fav-btn" style="width: 100%; margin-top: 10px; padding: 14px; font-size: 16px;">🚀 Commit to Repository</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>© 2026 DevStack Hub | Built using HTML, CSS, JavaScript & SQL</p>
+    </footer>
+
+    <script src="js/add-tool.js"></script>
+</body>
+</html>

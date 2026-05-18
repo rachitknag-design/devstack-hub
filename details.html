@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Specifications | DevStack Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">DevStack Hub</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse.html">Browse Tools</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="add-tool.html">+ Add Tool</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="details-section">
+        <div class="details-container">
+            <div class="details-image">
+                <img id="detailImg" src="./assets/logo/default.png" alt="Tool Logo">
+            </div>
+            <div class="details-content">
+                <h1 id="detailName">Loading Tool...</h1>
+                <div class="tool-company" id="detailCompany">Company Details</div>
+                <p class="tool-description" id="detailDescription">Loading description specifications record from active database lines...</p>
+                
+                <div class="tool-info" style="font-size:18px; margin-bottom: 25px;">
+                    <p>📂 <strong>Category:</strong> <span id="detailCategory">-</span></p>
+                    <p>📜 <strong>License:</strong> <span id="detailLicense">-</span></p>
+                    <p>📅 <strong>Release Year:</strong> <span id="detailReleaseYear">-</span></p>
+                    <p>💻 <strong>Platforms:</strong> <span id="detailPlatforms">-</span></p>
+                    <p>⭐ <strong>Rating:</strong> <span id="detailRating">-</span></p>
+                </div>
+
+                <button class="fav-btn" id="detailFavBtn" style="padding:12px 24px; font-size:16px;">Add to Favorites</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 DevStack Hub | Built using HTML, CSS, JavaScript & SQL</p>
+    </footer>
+<script>
+    // Extract tool ID from URL parameter (e.g., details.html?id=5)
+    const urlParams = new URLSearchParams(window.location.search);
+    const toolId = urlParams.get('id');
+    
+    // Add the global backend address string right here
+    const BACKEND_URL = "https://reliably-daytime-bacon.ngrok-free.dev";
+
+    async function loadToolDetails() {
+        if(!toolId) return;
+        try {
+            // FIX 1: Add the skip header so ngrok bypasses the interstitial warning screen
+            const response = await fetch(`${BACKEND_URL}/getSingleTool?id=${toolId}`, {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            });
+            if (!response.ok) return;
+            
+            const tool = await response.json();
+            
+            // Inject all 8 parameters dynamically into the HTML elements
+            document.getElementById("detailName").innerText = tool.tool_name;
+            document.getElementById("detailCompany").innerText = tool.company || "Independent Open Source";
+            document.getElementById("detailDescription").innerText = tool.description || "No expanded description logs provided.";
+            document.getElementById("detailCategory").innerText = tool.category;
+            document.getElementById("detailLicense").innerText = tool.license || "Free";
+            document.getElementById("detailReleaseYear").innerText = tool.release_year || "2026";
+            document.getElementById("detailPlatforms").innerText = tool.platforms || "Windows, Mac, Linux";
+            document.getElementById("detailRating").innerText = tool.rating;
+            document.getElementById("detailImg").src = tool.image_url;
+            
+            // FIX 2: Add the skip header here too for checking favorites
+            const favsCheck = await fetch(`${BACKEND_URL}/getFavorites`, {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            });
+            if(favsCheck.ok) {
+                const favs = await favsCheck.json();
+                if(favs.some(f => f.tool_id == toolId)) {
+                    const btn = document.getElementById("detailFavBtn");
+                    btn.innerText = "❤️ Saved";
+                    btn.style.backgroundColor = "#e74c3c";
+                    btn.disabled = true;
+                }
+            }
+        } catch(err) {
+            console.error("Error rendering detailed spec elements view:", err);
+        }
+    }
+
+    document.getElementById("detailFavBtn").addEventListener("click", async () => {
+        try {
+            // FIX 3: Add the skip header for adding a favorite item securely
+            const response = await fetch(`${BACKEND_URL}/addFavorite?id=${toolId}`, {
+                headers: { 'ngrok-skip-browser-warning': 'true' }
+            });
+            if(response.ok) {
+                const btn = document.getElementById("detailFavBtn");
+                btn.innerText = "❤️ Saved";
+                btn.style.backgroundColor = "#e74c3c";
+                btn.disabled = true;
+            }
+        } catch(e) { alert("Backend server error."); }
+    });
+
+    window.onload = loadToolDetails;
+    </script>
+</body>
+</html>
